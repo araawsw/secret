@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday! 🎂</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            /* Background Deep Blue & Charcoal */
+            background: radial-gradient(circle at center, #1e272e 0%, #0f1419 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            color: #ffffff;
+        }
+
+        /* Partikel Emas Melayang */
+        .gold-particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        /* Glassmorphism Card Maskulin */
+        .container {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 50px 40px;
+            border-radius: 20px;
+            box-shadow: 0 40px 100px rgba(0,0,0,0.5);
+            text-align: center;
+            max-width: 450px;
+            width: 90%;
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        .photo-frame {
+            width: 130px;
+            height: 130px;
+            margin: 0 auto 25px;
+            border-radius: 15px; /* Kotak rounded lebih maskulin */
+            border: 2px solid #d4af37; /* Warna Gold */
+            overflow: hidden;
+            transform: rotate(-3deg);
+            transition: 0.5s;
+        }
+
+        .photo-frame:hover {
+            transform: rotate(0deg) scale(1.05);
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: #d4af37; /* Gold */
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+        }
+
+        p {
+            color: #bdc3c7;
+            font-weight: 300;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+        }
+
+        .btn-wish {
+            background: transparent;
+            color: #d4af37;
+            padding: 12px 35px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: 0.4s;
+            display: inline-block;
+            border: 1px solid #d4af37;
+            cursor: pointer;
+        }
+
+        .btn-wish:hover {
+            background: #d4af37;
+            color: #0f1419;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .particle {
+            position: absolute;
+            background: #d4af37;
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: floatUp 10s infinite linear;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(110vh) scale(0); opacity: 0; }
+            50% { opacity: 0.5; }
+            100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="gold-particles" id="particleContainer"></div>
+
+    <div class="container">
+        <div class="photo-frame">
+            <img src="https://lh3.googleusercontent.com/u/0/d/1ch2EyYq7Gv_NOn-JnYTwVzhwAo7novoN" alt="Birthday Man">
+        </div>
+        <h1>HAPPY BIRTHDAY ANAK IMAN</h1>
+        <p>"Untuk seseorang yang selalu jadi pelampiasan amarahku😝😝
+          Semoga di tahun ini kamu menjadi orang baik tidak tengil, dan mimpi mimpi kamu terkabulkan. Aku kalo masih mood akan nemenin kamu terus, kalo ga mood yaudah suka suka aku lah🙄 bagi duit ya habis ini🤑🤑🤑
+          I LOVE YOU SAYANG❤️"</p>
+        <button class="btn-wish" onclick="celebrate()">For You, Love 🖤</button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <script>
+        // Partikel emas di background
+        const container = document.getElementById('particleContainer');
+        for (let i = 0; i < 30; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            const size = Math.random() * 4 + 'px';
+            particle.style.width = size;
+            particle.style.height = size;
+            particle.style.left = Math.random() * 100 + 'vw';
+            particle.style.animationDuration = (Math.random() * 5 + 5) + 's';
+            particle.style.animationDelay = Math.random() * 5 + 's';
+            container.appendChild(particle);
+        }
+
+        function celebrate() {
+            // Confetti warna Emas & Perak
+            const duration = 3 * 1000;
+            const end = Date.now() + duration;
+
+            (function frame() {
+                confetti({
+                    particleCount: 3,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: ['#d4af37', '#ffffff', '#7f8c8d']
+                });
+                confetti({
+                    particleCount: 3,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: ['#d4af37', '#ffffff', '#7f8c8d']
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+        }
+    </script>
+</body>
+</html>
